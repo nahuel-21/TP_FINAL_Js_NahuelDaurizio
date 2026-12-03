@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pasión Argentina | Fútbol en vivo</title>
+  <meta name="description" content="Seguí en tiempo real los torneos argentinos, la Copa Libertadores y la Copa Sudamericana.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="top-banner">🔴 Resultados en vivo · Liga Profesional · Copa Argentina · Libertadores · Sudamericana</div>
+
+  <header class="navbar" id="inicio">
+    <a href="#inicio" class="logo">⚽ Pasión <span>Argentina</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="menu">
+        <li><a href="#torneos">Torneos</a></li>
+        <li><a href="#partidos">Partidos en vivo</a></li>
+        <li><a href="#suscripcion">Suscribite</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Todo el fútbol argentino, en un solo lugar</h1>
+      <p>Resultados, próximos partidos y tablas de posiciones de la Liga Profesional, la Copa Argentina, la Libertadores y la Sudamericana.</p>
+      <a href="#partidos" class="btn-primary">Ver partidos</a>
+    </section>
+
+    <section class="container" id="torneos">
+      <div class="section-header">
+        <h2>Los torneos que seguimos</h2>
+        <p>Elegí un torneo para ver sus partidos y su tabla.</p>
+      </div>
+
+      <div class="tournaments-grid">
+        <article class="tournament-card">
+          <div>
+            <div class="tournament-icon">🇦🇷</div>
+            <h3>Liga Profesional</h3>
+            <p>La primera división del fútbol argentino. 30 equipos divididos en dos zonas que pelean por el título, los cupos a copas internacionales y evitar el descenso.</p>
+          </div>
+          <button class="btn-card" data-ir="arg.1">Ver partidos</button>
+        </article>
+        <article class="tournament-card">
+          <div>
+            <div class="tournament-icon">🏆</div>
+            <h3>Copa Argentina</h3>
+            <p>El torneo federal más grande del país: clubes de todas las categorías se enfrentan a eliminación directa. El campeón clasifica a la Libertadores.</p>
+          </div>
+          <button class="btn-card" data-ir="arg.copa">Ver partidos</button>
+        </article>
+        <article class="tournament-card">
+          <div>
+            <div class="tournament-icon">🌎</div>
+            <h3>Copa Libertadores</h3>
+            <p>La copa más importante de Sudamérica. Independiente es el máximo ganador de la historia, con 7 títulos.</p>
+          </div>
+          <button class="btn-card" data-ir="conmebol.libertadores">Ver partidos</button>
+        </article>
+        <article class="tournament-card">
+          <div>
+            <div class="tournament-icon">⭐</div>
+            <h3>Copa Sudamericana</h3>
+            <p>El segundo torneo de clubes de la CONMEBOL. Su campeón juega la Recopa y entra directo a la próxima Libertadores.</p>
+          </div>
+          <button class="btn-card" data-ir="conmebol.sudamericana">Ver partidos</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="partidos">
+      <div class="section-header">
+        <h2>Partidos en tiempo real</h2>
+        <p>Datos de la API pública de ESPN. Se actualizan solos cada 60 segundos.</p>
+      </div>
+
+      <div class="tabs-torneos" role="tablist" id="tabs">
+        <button class="tab-btn active" role="tab" data-liga="arg.1">Liga Profesional</button>
+        <button class="tab-btn" role="tab" data-liga="arg.copa">Copa Argentina</button>
+        <button class="tab-btn" role="tab" data-liga="conmebol.libertadores">Libertadores</button>
+        <button class="tab-btn" role="tab" data-liga="conmebol.sudamericana">Sudamericana</button>
+      </div>
+
+      <div class="filters-bar" id="filtroEstado">
+        <button class="filter-pill active" data-estado="todos">Todos</button>
+        <button class="filter-pill" data-estado="in">🔴 En vivo</button>
+        <button class="filter-pill" data-estado="pre">Próximos</button>
+        <button class="filter-pill" data-estado="post">Finalizados</button>
+        <input type="search" id="buscador" class="search-input" placeholder="Buscar equipo...">
+        <button class="btn-refresh" id="btnActualizar">↻ Actualizar</button>
+      </div>
+
+      <p class="last-update" id="actualizado"></p>
+
+      <div id="estado" class="status-msg" aria-live="polite"></div>
+      <div id="partidosGrid" class="matches-grid"></div>
+
+      <div class="standings-section">
+        <div class="section-header">
+          <h2 id="tituloTabla">Tabla de posiciones</h2>
+        </div>
+        <div id="tablas" class="standings-grid"></div>
+      </div>
+    </section>
+
+    <section class="container" id="suscripcion">
+      <div class="section-header">
+        <h2>Suscribite a las alertas</h2>
+        <p>Te avisamos cuando juega tu equipo.</p>
+      </div>
+
+      <form class="form-card" id="formulario" novalidate>
+        <div class="field">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+          <small class="field-error" id="errorNombre"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com">
+          <small class="field-error" id="errorEmail"></small>
+        </div>
+
+        <div class="field">
+          <label for="equipo">Equipo favorito *</label>
+          <select id="equipo" name="equipo">
+            <option value="">Elegí tu equipo</option>
+          </select>
+          <small class="field-error" id="errorEquipo"></small>
+        </div>
+
+        <fieldset class="field">
+          <legend>Torneos que querés seguir *</legend>
+          <div>
+            <label class="check"><input type="checkbox" name="torneos" value="Liga Profesional"> Liga Profesional</label>
+            <label class="check"><input type="checkbox" name="torneos" value="Copa Argentina"> Copa Argentina</label>
+            <label class="check"><input type="checkbox" name="torneos" value="Libertadores"> Libertadores</label>
+            <label class="check"><input type="checkbox" name="torneos" value="Sudamericana"> Sudamericana</label>
+          </div>
+          <small class="field-error" id="errorTorneos"></small>
+        </fieldset>
+
+        <div class="field">
+          <label for="mensaje">Mensaje (opcional)</label>
+          <textarea id="mensaje" name="mensaje" rows="3" maxlength="300" placeholder="¿Algo que quieras contarnos?"></textarea>
+          <small class="counter" id="contador">0 / 300</small>
+        </div>
+
+        <button type="submit" class="btn-primary">Suscribirme</button>
+        <p class="form-success" id="exito" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="logo">⚽ Pasión <span>Argentina</span></a>
+        <p>Autor: Nahuel</p>
+        <p>Contacto: <a href="mailto:contacto@pasionargentina.com">contacto@pasionargentina.com</a></p>
+      </div>
+      <div>
+        <h4>Enlaces rápidos</h4>
+        <ul>
+          <li><a href="#torneos">Torneos</a></li>
+          <li><a href="#partidos">Partidos en vivo</a></li>
+          <li><a href="#suscripcion">Suscribite</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">© <span id="anio"></span> Pasión Argentina · Datos: ESPN</p>
+  </footer>
+
+  <button class="volver-arriba" id="volverArriba" aria-label="Volver arriba">↑</button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
